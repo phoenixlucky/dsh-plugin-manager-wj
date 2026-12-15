@@ -6,6 +6,10 @@
 ![DSH Web Plugin](https://img.shields.io/badge/DSH_Web_Plugin-yes-brightgreen)
 ![DSH tested up to](https://img.shields.io/badge/DSH_tested_up_to-0.2.2--rc.5-blue)
 
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 **WJ Plugin Management** is the Web management layer for DeepSeek Harness's three-layer plugin-management design. It extends the independent WJ bundle and adds a management tab under **Settings → Plugins** whose five views switch without leaving the page: **Plugins**, **Health**, **Configuration**, **Skills** and **Tools**.
 
 ![WJ Plugin Management: the five management views](docs/screenshot.webp)
@@ -45,15 +49,13 @@ The tab hard-injects only two core client services, `slots` and `locale`. Everyt
 
 ## Install
 
-Published on npm as [`@tinyforge/dsh-plugin-manager-wj`](https://www.npmjs.com/package/@tinyforge/dsh-plugin-manager-wj):
+Published on npm as [`@tinyforge/dsh-plugin-manager-wj`](https://www.npmjs.com/package/@tinyforge/dsh-plugin-manager-wj). Install it into a DSH Web profile:
 
 ```sh
-npm install @tinyforge/dsh-plugin-manager-wj
+dsh plugin --profile web add @tinyforge/dsh-plugin-manager-wj@1.7.3
 ```
 
-1. Make the package available to the Harness package resolver — install it through the Host's plugin manager by package name, or with the command above.
-2. Add the `@tinyforge/dsh-plugin-manager-wj` bundle to the target Web profile.
-3. Open **Settings → Plugins → Plugin management** and use the view tabs.
+Open **Settings → Plugins → Plugin management** and use the view tabs.
 
 `dsh.client` loads the browser client, and `cordis.patch.yml` inserts the bundle into the Host. Remove the bundle from the profile to remove the management tab. Core registry and management services do not depend on this UI bundle.
 
